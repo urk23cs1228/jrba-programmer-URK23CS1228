@@ -48,4 +48,16 @@ def test_discount_percent_boundaries():
     assert billing.discount_percent(20000) == 10
 
 
+def test_add_line_creates_new_list():
+    first = billing.add_line("Parcel VPS1001", 100)
+    second = billing.add_line("Parcel VPS1002", 90)
+
+    assert len(first) == 1
+    assert len(second) == 1
+    assert second[0] == {
+        "description": "Parcel VPS1002",
+        "amount": 90
+    }
+
+
 # ---- my own tests below ----
