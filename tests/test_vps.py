@@ -41,4 +41,11 @@ def test_parse_amount_with_spaces():
     assert billing.parse_amount(" 980 ") == 980
 
 
+def test_discount_percent_boundaries():
+    assert billing.discount_percent(4999) == 0
+    assert billing.discount_percent(5000) == 5
+    assert billing.discount_percent(19999) == 5
+    assert billing.discount_percent(20000) == 10
+
+
 # ---- my own tests below ----
