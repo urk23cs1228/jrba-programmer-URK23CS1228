@@ -7,10 +7,10 @@ VOLUMETRIC_DIVISOR = 5000      # volumetric weight (kg) = length x width x heigh
 DISCOUNT_SLABS = [(20000, 10), (5000, 5)]   # (monthly amount from, discount %)
 
 
+
 def round_up_kg(weight_kg):
     """Round a weight UP to the next whole kg. The minimum is 1 kg."""
-    kg = int(weight_kg)
-    return max(kg, 1)
+    return max(math.ceil(weight_kg), 1)
 
 
 def chargeable_weight(actual_kg, length_cm, width_cm, height_cm):
