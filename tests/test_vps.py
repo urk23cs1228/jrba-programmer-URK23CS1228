@@ -89,3 +89,39 @@ def test_invoice_total_single_and_empty():
     }
 
 # ---- my own tests below ----
+
+def test_merge_sort_is_stable_and_preserves_input():
+    items = [("A", 2), ("B", 1), ("C", 2)]
+
+    result = algorithms.merge_sort(items, key=lambda x: x[1])
+
+    assert result == [("B", 1), ("A", 2), ("C", 2)]
+    assert items == [("A", 2), ("B", 1), ("C", 2)]
+
+
+def test_find_duplicates():
+    ids = ["VPS1003", "VPS1001", "VPS1003", "VPS1002", "VPS1001"]
+
+    assert algorithms.find_duplicates(ids) == ["VPS1001", "VPS1003"]
+
+
+def test_shortest_route():
+    graph = algorithms.build_graph([
+        ("A", "B", 10),
+        ("B", "C", 5),
+        ("A", "C", 20)
+    ])
+
+    distance, path = algorithms.shortest_route(graph, "A", "C")
+
+    assert distance == 15
+    assert path == ["A", "B", "C"]
+
+
+def test_invalid_parcel_status_raises_error():
+    parcel = models.make_parcel(
+        "VPS1005", "ABC Stores", "Chennai", 2, "standard"
+    )
+
+    with pytest.raises(models.InvalidStatusError):
+        parcel.mark_returned()
